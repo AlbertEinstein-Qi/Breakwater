@@ -42,6 +42,7 @@ public class RaidGame : MonoBehaviour
     static bool retry,previousEndless;
     static int previousDifficulty;
 
+    RaidHUD interfaceView;
     TextMesh[] signs;
     void LateUpdate()
     {
@@ -57,6 +58,7 @@ public class RaidGame : MonoBehaviour
     }
     void Awake()
     {
+        interfaceView=GetComponent<RaidHUD>();
         signs=FindObjectsOfType<TextMesh>();I=this;nav=NavMesh.AddNavMeshData(navigation);
         Application.targetFrameRate=120;
         sensitivity=PlayerPrefs.GetFloat("Raid.Sensitivity",2.1f);
@@ -239,6 +241,11 @@ public class RaidGame : MonoBehaviour
 
     void Update()
     {
+        if(interfaceView && interfaceView.ShowingDialog)
+        {
+            if(Input.GetKeyDown(KeyCode.Escape))interfaceView.CloseDialog();
+            return;
+        }
         if(!Application.isFocused && Playing && !Application.isBatchMode && !Application.runInBackground) { Switch(Mode.Pause);return; }
         if(mode==Mode.Brief)
         {
@@ -314,4 +321,5 @@ public class RaidGame : MonoBehaviour
         }
     }
 }
+
 

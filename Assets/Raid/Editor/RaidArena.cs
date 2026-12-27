@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
@@ -122,7 +122,7 @@ public static class RaidArena
         if(solid)
         {
             Solid(g);
-            var box=g.AddComponent<BoxCollider>(); box.center=Vector3.up*.5f; box.size=Vector3.one;
+            var box=g.AddComponent<BoxCollider>(); box.center=Vector3.up*(b.size.y*.5f); box.size=b.size;
         }
         return g;
     }
